@@ -417,6 +417,17 @@ must(
 
 must(sourceHealthWorkflow.includes("SOURCE_AUDIT_STRICT: 'true'") && sourceHealthWorkflow.includes("AUDIT_PUBLIC_SERVICES_LIVE: 'true'"), 'monitor agendado de fontes usa modo estrito e verifica atalhos públicos ao vivo');
 
+const sourceAuditScript = read('scripts/audit-sources.mjs');
+
+must(
+  sourceHealthWorkflow.includes("SOURCE_AUDIT_NETWORK_WARNING_HOSTS: '*.gov.br'")
+    && !sourceHealthWorkflow.includes('continue-on-error')
+    && sourceAuditScript.includes("SOURCE_AUDIT_NETWORK_WARNING_HOSTS ?? '*.gov.br'")
+    && sourceAuditScript.includes('.cause')
+    && sourceAuditScript.includes('toleratedNetworkWarnings'),
+  'monitor estrito avisa falha de rede em *.gov.br, registra error.cause e não esconde o passo com continue-on-error',
+);
+
 must(dataSource.includes("sourceId: 'qedu-ideb-2025'") && dataSource.includes('5.7, 6.2'), 'faixa Ideb 2025 está explicitamente separada');
 
 must(

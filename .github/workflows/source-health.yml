@@ -33,6 +33,8 @@ jobs:
           SOURCE_AUDIT_ATTEMPTS: '4'
           SOURCE_AUDIT_TIMEOUT_MS: '12000'
           SOURCE_AUDIT_CONCURRENCY: '2'
+          # Transporte sem resposta HTTP em *.gov.br é aviso. 404, 410 e 5xx continuam erro.
+          SOURCE_AUDIT_NETWORK_WARNING_HOSTS: '*.gov.br'
         run: npm run audit:sources
       - name: Check direct public-service shortcuts
         env:
