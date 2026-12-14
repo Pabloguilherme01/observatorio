@@ -9,7 +9,7 @@ export function Footer() {
         <div className="site-footer-brand">
           <span className="site-footer-kicker">Iniciativa independente · utilidade pública</span>
           <strong>Águas Lindas de Goiás · serviços e dados municipais</strong>
-          <small>Conjunto publicado em {formatDate(d.meta.updatedAt)} · cada indicador mantém sua própria referência temporal e fonte.</small>
+          <small>Atualização da base: {formatDate(d.meta.updatedAt)}. Cada indicador mantém seu próprio período e fonte. O atendimento é realizado nos canais oficiais, não pelo Observatório.</small>
         </div>
 
         <nav className="site-footer-links" aria-label="Links do rodapé">
